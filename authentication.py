@@ -206,5 +206,17 @@ def logout():
     session.clear()
     return redirect(url_for('login'))
 
+@app.route('/dashboard')
+def dashboard():
+    if 'username' not in session or not session.get('2fa_verified'):
+        return redirect(url_for('login'))
+
+    return render_template_string(DASHBOARD_TEMPLATE, username=session['username'])
+
+@app.route('/logout')
+def logout():
+    session.clear()
+    return redirect(url_for('login'))
+
 if __name__ == '__main__':
     app.run(debug=True, port=5000)
